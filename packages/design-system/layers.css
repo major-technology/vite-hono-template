@@ -1,0 +1,2 @@
+/* The cascade layer order, imported by apps ahead of Tailwind: a library that injects its styles from JS puts its layers between base and components. */
+@layer theme, base, components, utilities;

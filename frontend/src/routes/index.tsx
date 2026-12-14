@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { HelloResponse } from "shared";
-import { getJson } from "../lib/api";
+import { getJson } from "@/lib/api";
 
 export const Route = createFileRoute("/")({
 	component: HomePage,
