@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
 import type { CurrentUserResponse, User } from "shared";
-import { getJson } from "../lib/api";
+import { getJson } from "@/lib/api";
 
 export const Route = createRootRoute({
 	component: RootLayout,

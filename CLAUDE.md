@@ -3,9 +3,11 @@
 This app is a pnpm workspace with a separate frontend and backend.
 
 ```
-frontend/   Vite + React single-page app (static files, served from /)
-backend/    Hono API, every route under /api
-shared/     types used by both (optional: rename or delete it freely)
+frontend/                  Vite + React single-page app (static files, served from /)
+backend/                   Hono API, every route under /api
+shared/                    types used by both (optional: rename or delete it freely)
+packages/design-system/    the design system: components, tokens, fonts and docs (@major/design-system); a placeholder
+                           until `major design-system add` puts the app's system here when the app is created
 ```
 
 `pnpm dev` runs both: Vite on `$PORT`, the backend on 3002. Vite proxies `/api/*` to the backend, so the app behaves like production, where `/api/*` goes to the backend and every other path goes to the frontend.
@@ -16,10 +18,11 @@ shared/     types used by both (optional: rename or delete it freely)
 - Never put secrets in `VITE_*` variables. They are baked into the public JS bundle. Secrets belong in the backend.
 - Do not change Vite's `base`, `build.outDir` or `build.assetsDir`. The platform serves `frontend/dist` with Vite's defaults (`/`, `dist`, `assets`).
 - Any path without a file extension serves `index.html`, so client-side routes and deep links work.
-- Style with Tailwind CSS 4 and the theme tokens (`bg-background`, `text-muted-foreground`, `bg-card`, `border`, `text-destructive`, ...). Never hardcode colors.
-- Theme tokens live in `src/theme.css` (CSS variables) and `src/styles.css` maps them to Tailwind. Do not edit `src/theme.css` by hand.
-- shadcn/ui is initialized (`components.json`). Add components from `frontend/`: `npx shadcn@latest add button`. They go to `src/components/ui/`.
-- `@/` resolves to `frontend/src/`. Merge class names with `cn()` from `@/lib/utils`.
+- `@/` resolves to `frontend/src/`.
+
+## Design system (`packages/design-system/`)
+
+The app's UI comes from its design system package, `@major/design-system`: components, tokens, fonts and docs. The `design-system` skill has the rules for building UI with it, starting from the package's `docs/index.md`. A package without `docs/index.md` is this template's placeholder, which `major design-system add` replaces when the app is created.
 
 ## Pages (`frontend/src/routes/`)
 

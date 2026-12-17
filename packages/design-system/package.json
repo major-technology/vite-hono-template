@@ -1,0 +1,13 @@
+{
+	"name": "@major/design-system",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./layers.css": "./layers.css",
+		"./styles.css": "./styles.css"
+	},
+	"devDependencies": {
+		"@types/react": "^19.3.0"
+	}
+}
